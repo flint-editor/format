@@ -1,0 +1,759 @@
+[
+ {
+  "name": "biome",
+  "description": "Toolchain of the web. Successor to Rome.",
+  "homepage": "https://biomejs.dev",
+  "languages": [
+   "JSON",
+   "JavaScript",
+   "TypeScript"
+  ],
+  "categories": [
+   "LSP",
+   "Linter",
+   "Formatter"
+  ],
+  "source": {
+   "id": "pkg:npm/@biomejs/biome@2.6.11"
+  },
+  "bin": {
+   "biome": "npm:biome"
+  }
+ },
+ {
+  "name": "black",
+  "description": "Black, the uncompromising Python code formatter.",
+  "homepage": "https://pypi.org/project/black/",
+  "languages": [
+   "Python"
+  ],
+  "categories": [
+   "Formatter"
+  ],
+  "source": {
+   "id": "pkg:pypi/black@26.12.0"
+  },
+  "bin": {
+   "black": "pypi:black"
+  }
+ },
+ {
+  "name": "clang-format",
+  "description": "clang-format is formatter for C/C++/Java/JavaScript/JSON/Objective-C/Protobuf/C# code.",
+  "homepage": "https://pypi.org/project/clang-format/",
+  "languages": [
+   "C",
+   "C#",
+   "C++",
+   "JSON",
+   "Java",
+   "JavaScript"
+  ],
+  "categories": [
+   "Formatter"
+  ],
+  "source": {
+   "id": "pkg:pypi/clang-format@23.1.8"
+  },
+  "bin": {
+   "clang-format": "pypi:clang-format",
+   "clang-format-diff.py": "pypi:clang-format-diff{{ take_if_not(is_platform(\"win\"), \".py\") }}",
+   "git-clang-format": "pypi:git-clang-format"
+  }
+ },
+ {
+  "name": "eslint_d",
+  "description": "Makes eslint the fastest linter on the planet.",
+  "homepage": "https://github.com/mantoni/eslint_d.js/",
+  "languages": [
+   "TypeScript",
+   "JavaScript"
+  ],
+  "categories": [
+   "Linter"
+  ],
+  "source": {
+   "id": "pkg:npm/eslint_d@15.1.1"
+  },
+  "bin": {
+   "eslint_d": "npm:eslint_d"
+  }
+ },
+ {
+  "name": "flake8",
+  "description": "flake8 is a python tool that glues together pycodestyle, pyflakes, mccabe, and third-party plugins to check the style\nand quality of some Python code.\n",
+  "homepage": "https://github.com/PyCQA/flake8",
+  "languages": [
+   "Python"
+  ],
+  "categories": [
+   "Linter"
+  ],
+  "source": {
+   "id": "pkg:pypi/flake8@7.5.0"
+  },
+  "bin": {
+   "flake8": "pypi:flake8"
+  }
+ },
+ {
+  "name": "gofumpt",
+  "description": "A stricter gofmt.",
+  "homepage": "https://pkg.go.dev/mvdan.cc/gofumpt",
+  "languages": [
+   "Go"
+  ],
+  "categories": [
+   "Formatter"
+  ],
+  "source": {
+   "id": "pkg:golang/mvdan.cc/gofumpt@v0.12.0"
+  },
+  "bin": {
+   "gofumpt": "golang:gofumpt"
+  }
+ },
+ {
+  "name": "goimports",
+  "description": "A golang formatter which formats your code in the same style as gofmt and additionally updates your Go import lines,\nadding missing ones and removing unreferenced ones.\n",
+  "homepage": "https://pkg.go.dev/golang.org/x/tools/cmd/goimports",
+  "languages": [
+   "Go"
+  ],
+  "categories": [
+   "Formatter"
+  ],
+  "source": {
+   "id": "pkg:golang/golang.org/x/tools@v0.54.0#cmd/goimports"
+  },
+  "bin": {
+   "goimports": "golang:goimports"
+  }
+ },
+ {
+  "name": "golangci-lint",
+  "description": "golangci-lint is a fast Go linters runner. It runs linters in parallel, uses caching, supports yaml config, has\nintegrations with all major IDE and has dozens of linters included.\n",
+  "homepage": "https://golangci-lint.run/",
+  "languages": [
+   "Go"
+  ],
+  "categories": [
+   "Linter"
+  ],
+  "source": {
+   "id": "pkg:github/golangci/golangci-lint@v2.16.0",
+   "asset": [
+    {
+     "target": "linux_armv6l",
+     "file": "golangci-lint-{{ version | strip_prefix \"v\" }}-linux-armv6.tar.gz",
+     "bin": "golangci-lint-{{ version | strip_prefix \"v\" }}-linux-armv6/golangci-lint"
+    },
+    {
+     "target": "linux_armv7l",
+     "file": "golangci-lint-{{ version | strip_prefix \"v\" }}-linux-armv7.tar.gz",
+     "bin": "golangci-lint-{{ version | strip_prefix \"v\" }}-linux-armv7/golangci-lint"
+    },
+    {
+     "target": "linux_x64",
+     "file": "golangci-lint-{{ version | strip_prefix \"v\" }}-linux-amd64.tar.gz",
+     "bin": "golangci-lint-{{ version | strip_prefix \"v\" }}-linux-amd64/golangci-lint"
+    },
+    {
+     "target": "linux_arm64",
+     "file": "golangci-lint-{{ version | strip_prefix \"v\" }}-linux-arm64.tar.gz",
+     "bin": "golangci-lint-{{ version | strip_prefix \"v\" }}-linux-arm64/golangci-lint"
+    },
+    {
+     "target": "linux_x86",
+     "file": "golangci-lint-{{ version | strip_prefix \"v\" }}-linux-386.tar.gz",
+     "bin": "golangci-lint-{{ version | strip_prefix \"v\" }}-linux-386/golangci-lint"
+    },
+    {
+     "target": "darwin_x64",
+     "file": "golangci-lint-{{ version | strip_prefix \"v\" }}-darwin-amd64.tar.gz",
+     "bin": "golangci-lint-{{ version | strip_prefix \"v\" }}-darwin-amd64/golangci-lint"
+    },
+    {
+     "target": "darwin_arm64",
+     "file": "golangci-lint-{{ version | strip_prefix \"v\" }}-darwin-arm64.tar.gz",
+     "bin": "golangci-lint-{{ version | strip_prefix \"v\" }}-darwin-arm64/golangci-lint"
+    },
+    {
+     "target": "win_armv6l",
+     "file": "golangci-lint-{{ version | strip_prefix \"v\" }}-windows-armv6.zip",
+     "bin": "golangci-lint-{{ version | strip_prefix \"v\" }}-windows-armv6/golangci-lint.exe"
+    },
+    {
+     "target": "win_armv7l",
+     "file": "golangci-lint-{{ version | strip_prefix \"v\" }}-windows-armv7.zip",
+     "bin": "golangci-lint-{{ version | strip_prefix \"v\" }}-windows-armv7/golangci-lint.exe"
+    },
+    {
+     "target": "win_arm64",
+     "file": "golangci-lint-{{ version | strip_prefix \"v\" }}-windows-arm64.zip",
+     "bin": "golangci-lint-{{ version | strip_prefix \"v\" }}-windows-arm64/golangci-lint.exe"
+    },
+    {
+     "target": "win_x64",
+     "file": "golangci-lint-{{ version | strip_prefix \"v\" }}-windows-amd64.zip",
+     "bin": "golangci-lint-{{ version | strip_prefix \"v\" }}-windows-amd64/golangci-lint.exe"
+    },
+    {
+     "target": "win_x86",
+     "file": "golangci-lint-{{ version | strip_prefix \"v\" }}-windows-386.zip",
+     "bin": "golangci-lint-{{ version | strip_prefix \"v\" }}-windows-386/golangci-lint.exe"
+    }
+   ]
+  },
+  "bin": {
+   "golangci-lint": "{{source.asset.bin}}"
+  }
+ },
+ {
+  "name": "hadolint",
+  "description": "Dockerfile linter, validate inline bash, written in Haskell.",
+  "homepage": "https://github.com/hadolint/hadolint",
+  "languages": [
+   "Docker"
+  ],
+  "categories": [
+   "Linter"
+  ],
+  "source": {
+   "id": "pkg:github/hadolint/hadolint@v2.16.1",
+   "asset": [
+    {
+     "target": "darwin_x64",
+     "file": "hadolint-macos-x86_64"
+    },
+    {
+     "target": "darwin_arm64",
+     "file": "hadolint-macos-arm64"
+    },
+    {
+     "target": "linux_x64",
+     "file": "hadolint-Linux-x86_64"
+    },
+    {
+     "target": "linux_arm64",
+     "file": "hadolint-Linux-arm64"
+    },
+    {
+     "target": "win_x64",
+     "file": "hadolint-Windows-x86_64.exe"
+    }
+   ],
+   "version_overrides": [
+    {
+     "constraint": "semver:<=2.12.0",
+     "id": "pkg:github/hadolint/hadolint@v2.12.0",
+     "asset": [
+      {
+       "target": "darwin_x64",
+       "file": "hadolint-Darwin-x86_64"
+      },
+      {
+       "target": "linux_x64",
+       "file": "hadolint-Linux-x86_64"
+      },
+      {
+       "target": "linux_arm64",
+       "file": "hadolint-Linux-arm64"
+      },
+      {
+       "target": "win_x64",
+       "file": "hadolint-Windows-x86_64.exe"
+      }
+     ]
+    }
+   ]
+  },
+  "bin": {
+   "hadolint": "{{source.asset.file}}"
+  }
+ },
+ {
+  "name": "prettier",
+  "description": "Prettier is an opinionated code formatter.",
+  "homepage": "https://prettier.io",
+  "languages": [
+   "Angular",
+   "CSS",
+   "Flow",
+   "GraphQL",
+   "HTML",
+   "JSON",
+   "JSX",
+   "JavaScript",
+   "LESS",
+   "Markdown",
+   "SCSS",
+   "TypeScript",
+   "Vue",
+   "YAML"
+  ],
+  "categories": [
+   "Formatter"
+  ],
+  "source": {
+   "id": "pkg:npm/prettier@3.10.3"
+  },
+  "bin": {
+   "prettier": "npm:prettier"
+  }
+ },
+ {
+  "name": "pylint",
+  "description": "Pylint is a static code analyser for Python 2 or 3.",
+  "homepage": "https://pypi.org/project/pylint/",
+  "languages": [
+   "Python"
+  ],
+  "categories": [
+   "Linter"
+  ],
+  "source": {
+   "id": "pkg:pypi/pylint@4.2.0"
+  },
+  "bin": {
+   "pylint": "pypi:pylint"
+  }
+ },
+ {
+  "name": "ruff",
+  "description": "An extremely fast Python linter and code formatter, written in Rust.",
+  "homepage": "https://github.com/astral-sh/ruff/",
+  "languages": [
+   "Python"
+  ],
+  "categories": [
+   "Linter",
+   "Formatter",
+   "LSP"
+  ],
+  "source": {
+   "id": "pkg:github/astral-sh/ruff@0.17.8",
+   "asset": [
+    {
+     "target": "darwin_x64",
+     "file": "ruff-x86_64-apple-darwin.tar.gz",
+     "bin": "ruff-x86_64-apple-darwin/ruff"
+    },
+    {
+     "target": "darwin_arm64",
+     "file": "ruff-aarch64-apple-darwin.tar.gz",
+     "bin": "ruff-aarch64-apple-darwin/ruff"
+    },
+    {
+     "target": "linux_x64",
+     "file": "ruff-x86_64-unknown-linux-musl.tar.gz",
+     "bin": "ruff-x86_64-unknown-linux-musl/ruff"
+    },
+    {
+     "target": "linux_arm64",
+     "file": "ruff-aarch64-unknown-linux-gnu.tar.gz",
+     "bin": "ruff-aarch64-unknown-linux-gnu/ruff"
+    },
+    {
+     "target": "linux_x64_musl",
+     "file": "ruff-x86_64-unknown-linux-musl.tar.gz",
+     "bin": "ruff-x86_64-unknown-linux-musl/ruff"
+    },
+    {
+     "target": "linux_arm64_musl",
+     "file": "ruff-aarch64-unknown-linux-musl.tar.gz",
+     "bin": "ruff-aarch64-unknown-linux-musl/ruff"
+    },
+    {
+     "target": "linux_x86",
+     "file": "ruff-i686-unknown-linux-gnu.tar.gz",
+     "bin": "ruff-i686-unknown-linux-gnu/ruff"
+    },
+    {
+     "target": "linux_armv7_gnu",
+     "file": "ruff-armv7-unknown-linux-gnueabihf.tar.gz",
+     "bin": "ruff-armv7-unknown-linux-gnueabihf/ruff"
+    },
+    {
+     "target": "win_x64",
+     "file": "ruff-x86_64-pc-windows-msvc.zip",
+     "bin": "ruff.exe"
+    },
+    {
+     "target": "win_arm64",
+     "file": "ruff-aarch64-pc-windows-msvc.zip",
+     "bin": "ruff.exe"
+    },
+    {
+     "target": "win_x86",
+     "file": "ruff-i686-pc-windows-msvc.zip",
+     "bin": "ruff.exe"
+    }
+   ]
+  },
+  "bin": {
+   "ruff": "{{source.asset.bin}}"
+  }
+ },
+ {
+  "name": "shellcheck",
+  "description": "ShellCheck, a static analysis tool for shell scripts.",
+  "homepage": "https://www.shellcheck.net/",
+  "languages": [
+   "Bash"
+  ],
+  "categories": [
+   "Linter"
+  ],
+  "source": {
+   "id": "pkg:github/vscode-shellcheck/shellcheck-binaries@v0.11.0",
+   "asset": [
+    {
+     "target": "darwin_arm64",
+     "file": "shellcheck-{{version}}.darwin.aarch64.tar.gz",
+     "bin": "shellcheck"
+    },
+    {
+     "target": "darwin_x64",
+     "file": "shellcheck-{{version}}.darwin.x86_64.tar.gz",
+     "bin": "shellcheck"
+    },
+    {
+     "target": "linux_x64",
+     "file": "shellcheck-{{version}}.linux.x86_64.tar.gz",
+     "bin": "shellcheck"
+    },
+    {
+     "target": "linux_arm64",
+     "file": "shellcheck-{{version}}.linux.aarch64.tar.gz",
+     "bin": "shellcheck"
+    },
+    {
+     "target": "linux_arm",
+     "file": "shellcheck-{{version}}.linux.armv6hf.tar.gz",
+     "bin": "shellcheck"
+    },
+    {
+     "target": "win_x64",
+     "file": "shellcheck-{{version}}.windows.x86_64.tar.gz",
+     "bin": "shellcheck.exe"
+    }
+   ]
+  },
+  "bin": {
+   "shellcheck": "{{source.asset.bin}}"
+  }
+ },
+ {
+  "name": "shfmt",
+  "description": "A shell formatter (sh/bash/zsh/mksh).",
+  "homepage": "https://github.com/mvdan/sh",
+  "languages": [
+   "Bash",
+   "Mksh",
+   "Shell",
+   "Zsh"
+  ],
+  "categories": [
+   "Formatter"
+  ],
+  "source": {
+   "id": "pkg:github/mvdan/sh@v3.15.0",
+   "asset": [
+    {
+     "target": "darwin_arm64",
+     "file": "shfmt_{{version}}_darwin_arm64"
+    },
+    {
+     "target": "darwin_x64",
+     "file": "shfmt_{{version}}_darwin_amd64"
+    },
+    {
+     "target": "linux_arm64",
+     "file": "shfmt_{{version}}_linux_arm64"
+    },
+    {
+     "target": "linux_x64",
+     "file": "shfmt_{{version}}_linux_amd64"
+    },
+    {
+     "target": "win_x86",
+     "file": "shfmt_{{version}}_windows_386.exe"
+    },
+    {
+     "target": "win_x64",
+     "file": "shfmt_{{version}}_windows_amd64.exe"
+    }
+   ]
+  },
+  "bin": {
+   "shfmt": "{{source.asset.file}}"
+  }
+ },
+ {
+  "name": "stylelint",
+  "description": "A mighty CSS linter that helps you avoid errors and enforce conventions.",
+  "homepage": "https://stylelint.io",
+  "languages": [
+   "CSS",
+   "Sass",
+   "SCSS",
+   "LESS"
+  ],
+  "categories": [
+   "Linter"
+  ],
+  "source": {
+   "id": "pkg:npm/stylelint@18.2.0"
+  },
+  "bin": {
+   "stylelint": "npm:stylelint"
+  }
+ },
+ {
+  "name": "stylua",
+  "description": "An opinionated Lua code formatter.",
+  "homepage": "https://github.com/JohnnyMorganz/StyLua",
+  "languages": [
+   "Lua",
+   "Luau"
+  ],
+  "categories": [
+   "Formatter",
+   "LSP"
+  ],
+  "source": {
+   "id": "pkg:github/johnnymorganz/stylua@v2.7.0",
+   "asset": [
+    {
+     "target": "darwin_arm64",
+     "file": "stylua-macos-aarch64.zip",
+     "bin": "stylua"
+    },
+    {
+     "target": "darwin_x64",
+     "file": "stylua-macos-x86_64.zip",
+     "bin": "stylua"
+    },
+    {
+     "target": "linux_x64_gnu",
+     "file": "stylua-linux-x86_64.zip",
+     "bin": "stylua"
+    },
+    {
+     "target": "linux_arm64_gnu",
+     "file": "stylua-linux-aarch64.zip",
+     "bin": "stylua"
+    },
+    {
+     "target": "linux_x64",
+     "file": "stylua-linux-x86_64-musl.zip",
+     "bin": "stylua"
+    },
+    {
+     "target": "win_x64",
+     "file": "stylua-windows-x86_64.zip",
+     "bin": "stylua.exe"
+    }
+   ],
+   "version_overrides": [
+    {
+     "constraint": "semver:<=v0.20.0",
+     "id": "pkg:github/johnnymorganz/stylua@v0.20.0",
+     "asset": [
+      {
+       "target": "darwin_arm64",
+       "file": "stylua-macos-aarch64.zip",
+       "bin": "stylua"
+      },
+      {
+       "target": "darwin_x64",
+       "file": "stylua-macos.zip",
+       "bin": "stylua"
+      },
+      {
+       "target": "linux_x64_gnu",
+       "file": "stylua-linux-x86_64.zip",
+       "bin": "stylua"
+      },
+      {
+       "target": "linux_arm64_gnu",
+       "file": "stylua-linux-aarch64.zip",
+       "bin": "stylua"
+      },
+      {
+       "target": "linux_x64",
+       "file": "stylua-linux-x86_64-musl.zip",
+       "bin": "stylua"
+      },
+      {
+       "target": "win_x64",
+       "file": "stylua-win64.zip",
+       "bin": "stylua.exe"
+      }
+     ]
+    },
+    {
+     "constraint": "semver:<=v0.19.1",
+     "id": "pkg:github/johnnymorganz/stylua@v0.19.1",
+     "asset": [
+      {
+       "target": "darwin_arm64",
+       "file": "stylua-macos-aarch64.zip",
+       "bin": "stylua"
+      },
+      {
+       "target": "darwin_x64",
+       "file": "stylua-macos.zip",
+       "bin": "stylua"
+      },
+      {
+       "target": "linux_x64_gnu",
+       "file": "stylua-linux-x86_64.zip",
+       "bin": "stylua"
+      },
+      {
+       "target": "linux_arm64_gnu",
+       "file": "stylua-linux-aarch64.zip",
+       "bin": "stylua"
+      },
+      {
+       "target": "win_x64",
+       "file": "stylua-win64.zip",
+       "bin": "stylua.exe"
+      }
+     ]
+    }
+   ]
+  },
+  "bin": {
+   "stylua": "{{source.asset.bin}}"
+  }
+ },
+ {
+  "name": "taplo",
+  "description": "A versatile, feature-rich TOML toolkit.",
+  "homepage": "https://taplo.tamasfe.dev/",
+  "languages": [
+   "TOML"
+  ],
+  "categories": [
+   "LSP",
+   "Formatter"
+  ],
+  "source": {
+   "id": "pkg:github/tamasfe/taplo@0.10.0",
+   "asset": [
+    {
+     "target": "darwin_arm64",
+     "file": "taplo-darwin-aarch64.gz",
+     "bin": "taplo-darwin-aarch64"
+    },
+    {
+     "target": "darwin_x64",
+     "file": "taplo-darwin-x86_64.gz",
+     "bin": "taplo-darwin-x86_64"
+    },
+    {
+     "target": "linux_x64",
+     "file": "taplo-linux-x86_64.gz",
+     "bin": "taplo-linux-x86_64"
+    },
+    {
+     "target": "linux_x86",
+     "file": "taplo-linux-x86.gz",
+     "bin": "taplo-linux-x86"
+    },
+    {
+     "target": "linux_arm64",
+     "file": "taplo-linux-aarch64.gz",
+     "bin": "taplo-linux-aarch64"
+    },
+    {
+     "target": "linux_armv7_gnu",
+     "file": "taplo-linux-armv7.gz",
+     "bin": "taplo-linux-armv7"
+    },
+    {
+     "target": "win_x64",
+     "file": "taplo-windows-x86_64.zip",
+     "bin": "taplo.exe"
+    },
+    {
+     "target": "win_x86",
+     "file": "taplo-windows-x86.zip",
+     "bin": "taplo.exe"
+    }
+   ]
+  },
+  "bin": {
+   "taplo": "{{source.asset.bin}}"
+  }
+ },
+ {
+  "name": "yamlfmt",
+  "description": "yamlfmt is an extensible command line tool or library to format yaml files.",
+  "homepage": "https://github.com/google/yamlfmt",
+  "languages": [
+   "YAML"
+  ],
+  "categories": [
+   "Formatter"
+  ],
+  "source": {
+   "id": "pkg:github/google/yamlfmt@v0.21.0",
+   "asset": [
+    {
+     "target": "darwin_arm64",
+     "file": "yamlfmt_{{ version | strip_prefix \"v\" }}_Darwin_arm64.tar.gz",
+     "bin": "yamlfmt"
+    },
+    {
+     "target": "darwin_x64",
+     "file": "yamlfmt_{{ version | strip_prefix \"v\" }}_Darwin_x86_64.tar.gz",
+     "bin": "yamlfmt"
+    },
+    {
+     "target": "linux_arm64",
+     "file": "yamlfmt_{{ version | strip_prefix \"v\" }}_Linux_arm64.tar.gz",
+     "bin": "yamlfmt"
+    },
+    {
+     "target": "linux_x64",
+     "file": "yamlfmt_{{ version | strip_prefix \"v\" }}_Linux_x86_64.tar.gz",
+     "bin": "yamlfmt"
+    },
+    {
+     "target": "win_x86",
+     "file": "yamlfmt_{{ version | strip_prefix \"v\" }}_Windows_i386.tar.gz",
+     "bin": "yamlfmt.exe"
+    },
+    {
+     "target": "win_x64",
+     "file": "yamlfmt_{{ version | strip_prefix \"v\" }}_Windows_x86_64.tar.gz",
+     "bin": "yamlfmt.exe"
+    }
+   ]
+  },
+  "bin": {
+   "yamlfmt": "{{source.asset.bin}}"
+  }
+ },
+ {
+  "name": "yamllint",
+  "description": "Linter for YAML files. yamllint does not only check for syntax validity, but for weirdnesses like key repetition and\ncosmetic problems such as lines length, trailing spaces, indentation, etc.\n",
+  "homepage": "https://github.com/adrienverge/yamllint",
+  "languages": [
+   "YAML"
+  ],
+  "categories": [
+   "Linter"
+  ],
+  "source": {
+   "id": "pkg:pypi/yamllint@1.38.0"
+  },
+  "bin": {
+   "yamllint": "pypi:yamllint"
+  }
+ }
+]
