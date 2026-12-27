@@ -19,6 +19,12 @@ installs one from [mason-registry](https://github.com/mason-org/mason-registry) 
 extension's state folder. Nothing is formatted or linted until a tool is chosen, so installing the
 extension changes nothing by itself.
 
+Over the tools the page has a **By language** table: a row for each language a tool here can format
+or lint, with a menu for its formatter and one for its linters. A formatter replaces the one
+before; a linter is added, or taken out when it is already in; None clears. The choice is written
+to your `format.ini`, or to the project's `.flint/format.ini` when that file already names the
+language.
+
 The choices are in `format.ini` in the extension's state folder; a project overrides them in
 `.flint/format.ini`:
 
