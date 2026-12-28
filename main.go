@@ -32,6 +32,7 @@ type formatExt struct {
 
 func (f *formatExt) Ready(ext *flintext.Ext, project string) {
 	f.ext = ext
+	moveToShared(f.state)
 	f.mu.Lock()
 	f.project = project
 	f.mu.Unlock()
