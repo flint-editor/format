@@ -15,8 +15,9 @@ and when it is saved; its findings go to Problems.
 
 **View Formatters and Linters** lists the tools found in the project (`node_modules/.bin`,
 `.venv/bin`), installed by the extension, or on your PATH. **Use** puts one to work; Browse
-installs one from [mason-registry](https://github.com/mason-org/mason-registry) into the
-extension's state folder. Nothing is formatted or linted until a tool is chosen, so installing the
+installs one from [mason-registry](https://github.com/mason-org/mason-registry) into flint's
+home's folder of tools, `~/.flint/tools` (shared by every project; what an earlier version put in
+the extension's state folder moves there once). Nothing is formatted or linted until a tool is chosen, so installing the
 extension changes nothing by itself.
 
 Over the tools the page has a **By language** table: a row for each language a tool here can format
