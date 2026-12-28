@@ -178,6 +178,34 @@ class Page(Base):
         self.assertIn('gofmt found ', self.rows(out)['gofmt'])
         self.assertNotIn('format.Go', ' '.join(out))
 
+    def test_the_by_language_table_chooses_and_clears(self):
+        self.need('gofmt')
+        self.need('shellcheck')
+        out = self.run_flint([*self.open, 'print-code-tools'])
+        rows = self.rows(out)
+        if 'lang:Go' not in rows:
+            self.skipTest('this flint has no By language table')
+        self.assertIn('lang:Go language lang=Go name=Go version=- ', rows['lang:Go'])
+        options = rows['lang:Go'].split(' source=')[1].split(' path=')[0].split(',')
+        n = options.index('gofmt') + 1
+        out = self.run_flint([*self.open, 'code-tool-action format-%d lang:Go' % n, 'code-tool-action lint-1 lang:Shell',
+                              'wait 1500', 'print-code-tools', 'print-providers'])
+        text = (self.state / 'format.ini').read_text()
+        self.assertIn('[formatters]\nGo = gofmt\n', text)
+        self.assertIn('[linters]\nShell = shellcheck\n', text)
+        rows = self.rows(out)
+        self.assertIn(' version=gofmt ', rows['lang:Go'])
+        self.assertIn('*gofmt', rows['lang:Go'])
+        self.assertIn(' latest=shellcheck ', rows['lang:Shell'])
+        self.assertIn('format.Go = flint-editor/format', ' '.join(out))
+        # None, and the same linter again, take them back
+        out = self.run_flint([*self.open, 'code-tool-action format-0 lang:Go', 'code-tool-action lint-1 lang:Shell', 'wait 1500',
+                              'print-code-tools', 'print-providers'])
+        text = (self.state / 'format.ini').read_text()
+        self.assertNotIn('gofmt', text)
+        self.assertNotIn('shellcheck', text)
+        self.assertNotIn('format.Go', ' '.join(out))
+
     def test_a_linter_is_added_to_its_languages(self):
         self.need('shellcheck')
         self.run_flint([*self.open, 'code-tool-action use shellcheck', 'wait 1500'])

@@ -159,6 +159,9 @@ func (p *page) rows() []toolRow {
 		}
 		out = append(out, r)
 	}
+	if p.f.ext.Has(featureCodeToolLanguages) {
+		out = append(out, p.languageRows()...)
+	}
 	return append(out, p.registryRows()...)
 }
 
@@ -396,6 +399,12 @@ func (p *page) action(action, id string) {
 	if name, ok := strings.CutPrefix(id, registryID); ok {
 		if action == "remove" {
 			p.removeRegistry(name)
+		}
+		return
+	}
+	if lang, ok := strings.CutPrefix(id, languageID); ok {
+		if _, err := p.languageAction(action, lang); err != nil {
+			p.f.ext.Toast("Cannot change " + lang + ": " + err.Error())
 		}
 		return
 	}

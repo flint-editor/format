@@ -312,7 +312,7 @@ func main() {
 	f := &formatExt{state: os.Getenv("FLINT_STATE"), docs: map[flintext.Doc]document{}, sent: map[flintext.Doc]bool{},
 		told: map[string]bool{}, queue: make(chan flintext.Doc, 64), waiting: map[flintext.Doc]bool{}}
 	features := []string{flintext.FeatureFormat, flintext.FeatureFileDiagnostics, flintext.FeatureProviderScope, flintext.FeatureProgress,
-		featureCodeTools, featureProviderDefault}
+		featureCodeTools, featureProviderDefault, featureCodeToolLanguages}
 	if err := flintext.RunWith(features, f); err != nil {
 		os.Exit(1)
 	}

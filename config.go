@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 )
 
 // The choices: which formatter and which linters each language uses. Two files, both optional,
@@ -76,6 +77,8 @@ func loadChoices(state, project string) *choices {
 	return c
 }
 
+var choiceMu sync.Mutex
+
 func off(name string) bool { return name == "" || name == "off" || name == "-" }
 
 // formatterFor is the tool that formats lang, nil for none (or one that does not format it).
@@ -100,6 +103,8 @@ func (c *choices) lintersFor(lang string) []*tool {
 // writeChoice sets or removes one key of a section in a format.ini, keeping the rest of the file
 // (its comments too) as it is; value "" removes the key.
 func writeChoice(path, section, key, value string) error {
+	choiceMu.Lock() // the page's actions run each on their own: one write at a time
+	defer choiceMu.Unlock()
 	data, _ := os.ReadFile(path)
 	lines := strings.Split(strings.TrimRight(string(data), "\n"), "\n")
 	if len(lines) == 1 && lines[0] == "" {
